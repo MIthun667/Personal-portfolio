@@ -11,6 +11,7 @@ const menuBtn = document.querySelector(".menu-btn");
 const navItems = document.getElementById("nav-items");
 const setMenu = (open) => {
     navItems.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);  // stop the page scrolling behind the menu
     menuBtn.setAttribute("aria-expanded", open);
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     menuBtn.querySelector("i").className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";

@@ -418,3 +418,73 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent) 
 .project-body .link { margin-top: auto; }
 .project-body .links { margin-top: auto; }
 
+
+/* ---------- Phone layout ---------- */
+@media (max-width: 860px) {
+    .section { padding-block: 48px; }
+    .section-title { font-size: 1.75rem; margin-bottom: 22px; }
+
+    /* Hero: smaller photo, compact two-button row (Contact is in the menu) */
+    .hero { padding-block: 24px 36px; gap: 18px; }
+    .photo-frame { max-width: 168px; border-radius: 24px; }
+    .hero-img .photo-frame img { border-radius: 22px; }
+    .hero h1 { font-size: clamp(2rem, 9vw, 2.4rem); margin-top: 14px; }
+    .hero-pitch { font-size: 1rem; margin-bottom: 22px; }
+    .hero .hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+    .hero .hero-cta .btn { justify-content: center; padding: 12px 8px; font-size: .9rem; }
+    .hero .hero-cta .btn-ghost { display: none; }
+
+    /* About: stats in one row, focus areas as a 2x2 grid */
+    .about-grid { gap: 24px; }
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .stats li { padding: 12px; text-align: center; border-radius: 14px; }
+    .stat-num { font-size: 1.25rem; }
+    .stat-label { font-size: .72rem; line-height: 1.3; display: block; }
+    .focus { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .focus li { flex-direction: column; gap: 8px; padding: 12px; font-size: .8rem; }
+    .focus strong { font-size: .9rem; }
+
+    /* What I build: swipeable row of cards */
+    #services .card-grid {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px;
+        margin-inline: -16px; padding: 4px 16px 12px; scrollbar-width: none;
+    }
+    #services .card-grid::-webkit-scrollbar { display: none; }
+    #services .card { flex: 0 0 80%; scroll-snap-align: center; padding: 20px; }
+
+    /* Projects: tighter cards */
+    .project { padding: 8px; border-radius: 20px; }
+    .project-body { padding: 14px 8px 6px; gap: 10px; }
+    .project-head h3 { font-size: 1.1rem; }
+    .project-arrow { width: 36px; height: 36px; }
+
+    /* Experience */
+    .timeline { padding-left: 20px; gap: 22px; }
+    .timeline li::before { left: -27px; }
+
+    /* Contact: full-width buttons, details stacked */
+    .contact { padding: 40px 18px; border-radius: 22px; margin-block: 24px; }
+    .contact-cta { display: flex; flex-direction: column; }
+    .contact-cta .btn { justify-content: center; width: 100%; }
+    .contact-list { flex-direction: column; align-items: center; gap: 10px; }
+
+    /* Menu: full-screen panel with large links */
+    .nav-items {
+        display: flex; position: absolute; top: 64px; left: 0; right: 0; height: calc(100dvh - 64px);
+        padding: 24px 20px; gap: 4px; background: var(--bg); border: 0;
+        opacity: 0; visibility: hidden; transform: translateY(-8px);
+        transition: opacity .25s, transform .25s, visibility .25s;
+        counter-reset: nav;
+    }
+    .nav-items.open { opacity: 1; visibility: visible; transform: none; }
+    .nav-items a {
+        display: flex; align-items: baseline; gap: 14px; padding: 14px 0;
+        font-size: 1.6rem; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border);
+    }
+    .nav-items a::before {
+        counter-increment: nav; content: "0" counter(nav);
+        font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--accent);
+    }
+    .nav-items a.active { color: var(--accent); }
+}
+body.menu-open { overflow: hidden; }

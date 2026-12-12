@@ -1,138 +1,124 @@
-// Navigation bar effects on scroll 
-window.addEventListener("scroll", function(){
-    const header = document.querySelector("header");
-    header.classList.toggle("sticky", window.scrollY > 0);
+// Theme toggle (initial theme is set inline in <head>)
+const root = document.documentElement;
+document.querySelector(".theme-btn").addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked: theme just won't persist */ }
 });
 
+// Mobile menu
+const menuBtn = document.querySelector(".menu-btn");
+const navItems = document.getElementById("nav-items");
+const setMenu = (open) => {
+    navItems.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuBtn.querySelector("i").className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+};
+menuBtn.addEventListener("click", () => setMenu(!navItems.classList.contains("open")));
+navItems.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 
-//services section - modal
-const serviceModals = document.querySelectorAll(".service-modal");
-const learnMoreBtns = document.querySelectorAll(".learn-more-btn");
-const modalCloseBtns = document.querySelectorAll(".modal-close-btn");
+// Highlight the nav link of the section in view
+const links = new Map([...navItems.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a]));
+const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+        if (e.isIntersecting) links.forEach((a, id) => a.classList.toggle("active", id === e.target.id));
+    });
+}, { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section").forEach((s) => navObserver.observe(s));
 
-var modal = function(modalClick){
-    serviceModals[modalClick].classList.add("active");
+// Fade sections in once as they scroll into view
+root.classList.add("js");
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+        if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            revealObserver.unobserve(e.target);
+            // drop reveal styles once shown so hover transitions aren't slowed by the stagger delay
+            setTimeout(() => e.target.classList.remove("reveal", "visible"), 1200);
+        }
+    });
+}, { threshold: 0.1 });
+document.querySelectorAll(".section, .card, .timeline li, .pubs li, .stats li").forEach((el) => {
+    el.classList.add("reveal");
+    el.style.setProperty("--i", [...el.parentElement.children].indexOf(el) % 6); // stagger siblings
+    revealObserver.observe(el);
+});
+
+// Hero: type out a rotating list of what I build
+const rotate = document.querySelector(".rotate");
+const words = ["agentic AI systems", "RAG pipelines", "LLM-powered APIs", "multimodal models"];
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let w = 0, i = words[0].length, deleting = true;
+    const tick = () => {
+        const word = words[w];
+        i += deleting ? -1 : 1;
+        rotate.textContent = word.slice(0, i);
+        let delay = deleting ? 40 : 80;
+        if (!deleting && i === word.length) { deleting = true; delay = 1800; }
+        else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 300; }
+        setTimeout(tick, delay);
+    };
+    setTimeout(tick, 2000);
 }
 
-learnMoreBtns.forEach((learnMoreBtn, i) => {
-    learnMoreBtn.addEventListener("click", () =>{
-        modal(i);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Scroll progress bar
+const progress = document.querySelector(".progress");
+const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.setProperty("--p", max > 0 ? scrollY / max : 0);
+};
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+// Count stats up when they come into view
+const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        countObserver.unobserve(e.target);
+        const el = e.target, end = +el.dataset.count, suffix = el.dataset.suffix, t0 = performance.now();
+        const step = (t) => {
+            const k = Math.min((t - t0) / 1200, 1);
+            el.textContent = Math.round(end * (1 - (1 - k) ** 3)) + suffix;
+            if (k < 1) requestAnimationFrame(step);
+        };
+        if (!calm) requestAnimationFrame(step);
     });
-});
-modalCloseBtns.forEach((modalCloseBtn) =>{
-    modalCloseBtn.addEventListener("click", () =>{
-        serviceModals.forEach((modalView) =>{
-            modalView.classList.remove("active");
+}, { threshold: 0.6 });
+document.querySelectorAll("[data-count]").forEach((el) => countObserver.observe(el));
+
+// Mouse effects: page glow, card spotlight, photo tilt (fine pointers only)
+if (!calm && matchMedia("(pointer: fine)").matches) {
+    const glow = document.querySelector(".cursor-glow");
+    addEventListener("pointermove", (e) => {
+        glow.classList.add("on");
+        glow.style.setProperty("--cx", e.clientX + "px");
+        glow.style.setProperty("--cy", e.clientY + "px");
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => glow.classList.remove("on"));
+
+    document.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty("--mx", e.clientX - r.left + "px");
+            card.style.setProperty("--my", e.clientY - r.top + "px");
         });
     });
-});
 
-
-//portfolio section model
-const portfolioModals = document.querySelectorAll(".portfolio-model");
-const imgCards = document.querySelectorAll(".img-card");
-const portfolioCloseBtns = document.querySelectorAll(".portfolio-close-btn");
-
-var portfolioModal = function(modalClick){
-    portfolioModals[modalClick].classList.add("active");
+    const hero = document.querySelector(".hero"), frame = document.querySelector(".photo-frame");
+    hero.addEventListener("pointermove", (e) => {
+        const r = frame.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) / innerWidth;
+        const y = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+        frame.style.setProperty("--ry", x * 16 + "deg");
+        frame.style.setProperty("--rx", -y * 16 + "deg");
+    });
+    hero.addEventListener("pointerleave", () => {
+        frame.style.setProperty("--rx", "0deg");
+        frame.style.setProperty("--ry", "0deg");
+    });
 }
 
-imgCards.forEach((imgCard, i) => {
-    imgCard.addEventListener("click", () =>{
-        portfolioModal(i);
-    });
-});
-portfolioCloseBtns.forEach((modalCloseBtn) =>{
-    modalCloseBtn.addEventListener("click", () =>{
-        portfolioModals.forEach((portfolioModalView) =>{
-            portfolioModalView.classList.remove("active");
-        });
-    });
-});
-//scroll to top button 
-const scrollTopBtn = document.querySelector(".scrollToTop-btn");
-
-window.addEventListener("scroll", function(){
-    scrollTopBtn.classList.toggle("active", window.scrollY > 500);
-});
-scrollTopBtn.addEventListener("click", () =>{
-    document.body.scrollTop = 0;
-    document.documentElement.scrollTop = 0;
-});
-//Navigation menu items active on page scroll 
-window.addEventListener("scroll", () => {
-    const sections = document.querySelectorAll("section");
-    const scrollY = window.pageYOffset;
-
-    sections.forEach(current => {
-        let sectionHeight = current.offsetHeight;
-        let sectionTop = current.offsetTop - 50;
-        let id = current.getAttribute("id");
-        if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
-            document.querySelector(".nav-items a[href*=" + id + "]").classList.add("active");
-        }
-        else{
-            document.querySelector(".nav-items a[href*=" + id + "]").classList.remove("active");
-        }
-    })
-});
-//website dark/light theme
-const  themeBtn = document.querySelector(".theme-btn");
-
-themeBtn.addEventListener("click", () =>{
-    document.body.classList.toggle("dark-theme");
-    themeBtn.classList.toggle("sun");
-
-    localStorage.setItem("saved-theme", getCurrentTheme());
-    localStorage.setItem("saved-icon", getCurrentIcon());
-})
-
-const getCurrentTheme = () => document.body.classList.contains("dark-theme") ? "dark" : "light";
-const getCurrentIcon = () => themeBtn.classList.contains("sun") ? "sun" : "moon";
-
-const savedTheme = localStorage.getItem("saved-theme");
-const savedIcon = localStorage.getItem("saved-icon");
-
-if(savedTheme){
-    document.body.classList[savedTheme === "dark" ? "add" : "remove"]("sun");
-}
-
-// responsive navigation menu toggle
-const menuBtn = document.querySelector(".nav-menu-btn");
-const closeBtn = document.querySelector(".nav-close-btn");
-const navigation = document.querySelector(".navigation");
-const navItems = document.querySelectorAll(".nav-items a");
-
-
-menuBtn.addEventListener("click", () =>{
-    navigation.classList.add("active");
-})
-closeBtn.addEventListener("click", () =>{
-    navigation.classList.remove("active");
-})
-
-navItems.forEach((navItem) => {
-    navItem.addEventListener("click", () =>{
-        navigation.classList.remove("active");
-    });
-});
-
-ScrollReveal({ 
-    reset: true,
-    distance: '60px',
-    duration: 2500,
-    delay:100  
-});
-
-ScrollReveal().reveal(".home .info h2, .section-title-01, .section-title-02", {delay: 500, origin: 'left'});
-ScrollReveal().reveal(".home .info h3, .home .info p, .about-info .btn", {delay: 600, origin: 'right'});
-ScrollReveal().reveal(".home .info .btn", {delay: 700, origin: 'bottom'});
-ScrollReveal().reveal(".media-icons i, .contact-left li ", {delay: 500, origin: 'left', interval: 200});
-ScrollReveal().reveal(".home-img, .about-img, .content1 h2", {delay: 500, origin: 'bottom'});
-ScrollReveal().reveal(".about .description", {delay: 600, origin: 'bottom'});
-ScrollReveal().reveal(".port-container .container1 img", {delay: 600, origin: 'right'});
-
-
-
-
-
+document.getElementById("year").textContent = new Date().getFullYear();

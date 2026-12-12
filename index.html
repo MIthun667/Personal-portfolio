@@ -2,598 +2,250 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Mithun Hossain | AI Engineer</title>
+    <meta name="description" content="AI Engineer building agentic AI, RAG systems and production LLM applications. LLMs, NLP, multimodal AI and computer vision. Published in IEEE TAI, Neural Networks and Knowledge-Based Systems.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Md Mithun Hossain | AI Engineer">
+    <meta property="og:description" content="Agentic AI, RAG and production LLM systems.">
+    <meta property="og:url" content="https://mithun667.github.io/Personal-portfolio/">
+    <meta property="og:image" content="https://mithun667.github.io/Personal-portfolio/assets/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Poppins:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="./index.css">
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <title>Mithun Hossain | Personal Website</title>
+    <!-- set theme before paint to avoid a light/dark flash -->
+    <script>
+        try {
+            const t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+            document.documentElement.dataset.theme = t;
+        } catch (e) { document.documentElement.dataset.theme = "dark"; }
+    </script>
 </head>
 <body>
-    <!--scroll to top button-->
-    <div class="scrollToTop-btn flex-center">
-        <i class="fas fa-arrow-up"></i>
-    </div>
-    <!--Light/Dark theme button-->
-    <div class="theme-btn flex-center">
-        <i class="fas fa-sun"></i>
-        <i class="fas fa-moon"></i>
-    </div>
-    <!--header section start here-->
-    <header>
-        <div class="nav-bar">
-            <a href="#" class="logo">Mithun</a>
-            <div class="navigation">
-                <div class="nav-items">
-                    <div class="nav-close-btn"></div>
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#services">Services</a>
-                    <a href="#portfolio">Portfolio</a>
-                    <a href="#contact">Contact</a>
-                </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <header class="header">
+        <nav class="nav container" aria-label="Main">
+            <a href="#home" class="logo"><span class="prompt">~/</span>mithun</a>
+            <ul class="nav-items" id="nav-items">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">What I build</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn theme-btn" type="button" aria-label="Toggle light and dark theme"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
+                <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-items"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
             </div>
-            <div class="nav-menu-btn"></div>
-        </div>
+        </nav>
     </header>
-    <section class="home flex-center" id="home">
-        <div class="home-container">
-            <div class="media-icons">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-linkedin"></i></a>
-            </div>
-            <div class="info">
-                <h2> Hi,<br> 
-                    I'm Mithun Hossain </h2>
-                <h3>Front-end Developer & Back-end Developer</h3>
-                <p>(BSc Engg. in Computers Science, Bangladesh University of Business and Technology, Bangladesh).I am a full stack Web Developer using numerous technologies 
-                    i.e React js, Node js, Express js, Redux, Firebase , Javascript’s etc. 
-                    Experience in my field and passioniate. Who alway's dedicate to work.</p>
-                <a href="" class="btn">Contact Me <i class="fas fa-arrow-circle-right"></i></a>
-            </div>
-            <div class="home-img">
-                <img src="./img/mithun2.png" alt="">
-            </div>
-        </div>
-        <a href="#about" class="scroll-down">Scroll Down <i class="fas fa-arrow-down"></i></a>
-    </section>
-    <!--About section start here -->
-    <section class="about section" id="about">
-        <div class="container flex-center">
-            <h1 class="section-title-01">About Me</h1>
-            <h2 class="section-title-02">About Me</h2>
-            <div class="content flex-center">
-                <div class="about-img">
-                    <img src="./img/IMG_1446-removebg.png" alt="">
-                </div>
-                <div class="about-info">
-                    <div class="description">
-                        <h3>I'm Md. Mithun Hossain</h3>
-                        <h4>A Lead <span>Front-End Developer</span> based in <span>Bangladesh</span></h4>
-                        <p>I am a Front-end & Backend Web Developer using numerous technologies 
-                            i.e React js, Node js, Express js, Redux, Firebase , Javascript’s 
-                            etc. Experience in my field and passioniate</p>
-                    </div>
-                    <ul class="profession-list">
-                        <li class="list-item">
-                            <h3>5+</h3>
-                            <span>Years of <br>Experience</span>
-                        </li>
-                        <li class="list-item">
-                            <h3>3k+</h3>
-                            <span>Happy<br>Clients</span>
-                        </li>
-                        <li class="list-item">
-                            <h3>5+</h3>
-                            <span>Success<br>Projects</span>
-                        </li>
-                    </ul>
-                    <a href="" class="btn">Download cv <i class="fas fa-download"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!--Skills section start here -->
-    <section class="skills section" id="skills">
-        <div class="container flex-center">
-            <h1 class="section-title-01">Skills</h1>
-            <h2 class="section-title-02">Skills</h2>
-            <div class="content">
-                <div class="skills-description">
-                    <h3>Education & Skills</h3>
-                    <p>
-                        I am a Front-end & Backend Web Developer using numerous technologies 
-                        i.e React js, Node js, Express js, Redux, Firebase , Javascript’s 
-                        etc. Experience in my field and passioniate. Who alway's dedicate
-                         to work.24/7 Availability.
-                    </p>
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero container" id="home">
+            <div class="hero-text">
+                <p class="badge"><span class="pulse" aria-hidden="true"></span> Available for AI engineering roles</p>
+                <h1>Hi, I'm <span class="gradient-text">Mithun Hossain</span></h1>
+                <p class="hero-role mono">AI Engineer building <span class="rotate" aria-live="polite">agentic AI systems</span><span class="caret" aria-hidden="true"></span></p>
+                <p class="hero-pitch">I build agentic AI systems and production LLM applications, from retrieval pipelines and multi-agent workflows to the APIs and infrastructure that run them.</p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">View projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="./assets/Md_Mithun_Hossain_CV.pdf" class="btn" download>Download CV <i class="fa-solid fa-download" aria-hidden="true"></i></a>
+                    <a href="#contact" class="btn btn-ghost">Contact</a>
                 </div>
-                <div class="skills-info education-all">
-                    <div class="education">
-                        <h4><label>Education</label></h4>
-                        <ul class="edu-list">
-                            <li class="item">
-                                <span class="year">2019-2023</span>
-                                <p><span>Bs.c in CSE</span> - Bangladesh University of Buisness & Technology</p>
-                            </li>
-                            <li class="item">
-                                <span class="year">2016-2017</span>
-                                <p><span>Higher Secondary Certificate (HSC)</span> - Iswardi Goverment College</p>
-                            </li>
-                            <li class="item">
-                                <span class="year">2014-2015</span>
-                                <p><span>Secondary School Certificate(SSC)</span> - Dasuria M.M high School</p>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="education">
-                        <h4><label>Skills</label></h4>
-                        <ul class="bars">
-                            <li class="bar">
-                                <div class="info">
-                                    <span>HTML</span>
-                                    <span>95%</span>
-                                </div>
-                                <div class="line html"></div>
-                            </li>
-                            <li class="bar">
-                                <div class="info">
-                                    <span>CSS</span>
-                                    <span>93%</span>
-                                </div>
-                                <div class="line css"></div>
-                            </li>
-                            <li class="bar">
-                                <div class="info">
-                                    <span>Javascripts</span>
-                                    <span>90%</span>
-                                </div>
-                                <div class="line javascrpits"></div>
-                            </li>
-                            <li class="bar">
-                                <div class="info">
-                                    <span>React.js</span>
-                                    <span>88%</span>
-                                </div>
-                                <div class="line react"></div>
-                            </li>
-                            <li class="bar">
-                                <div class="info">
-                                    <span>Express.js</span>
-                                    <span>92%</span>
-                                </div>
-                                <div class="line express"></div>
-                            </li>
-                            <li class="bar">
-                                <div class="info">
-                                    <span>Node.js</span>
-                                    <span>90%</span>
-                                </div>
-                                <div class="line node"></div>
-                            </li>
-                            <li class="bar">
-                                <div class="info">
-                                    <span>MongoDB</span>
-                                    <span>87%</span>
-                                </div>
-                                <div class="line mongodb"></div>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="education">
-                        <h4><label>Awards</label></h4>
-                        <ul class="edu-list">
-                            <li class="item">
-                                <span class="year">2021</span>
-                                <p><span>Best Developer</span> - University of BUBT, Dhaka </p>
-                            </li>
-                            <li class="item">
-                                <span class="year">2020</span>
-                                <p><span>Best Writter</span> - Online Typodev Solution Ltd.</p>
-                            </li>
-                            <li class="item">
-                                <span class="year">2019</span>
-                                <p><span>Best UI/UX Designer</span> - Bangladesh University of Business & Techenology</p>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="skills-description"> 
-                    <h3>Work & Experience</h3>
-                </div>
-                <div class="skills-info">
-                    <div class="experience-card">
-                        <div class="upper">
-                            <h3>Sr. Graphic Designer</h3>
-                            <h5>Part Time | office</h5>
-                            <span>2020 - 2021</span>
-                        </div>
-                        <div class="hr"></div>
-                            <h4><label>Avada Theme</label></h4>
-                            <p>Prepares work to be accomplished by gathering information and materials. 
-                                Plans concept by studying information and materials. Illustrates concept 
-                                by designing rough layout of art and copy regarding arrangement, size, type 
-                                size and style, and related aesthetic concepts.</p>
-                    </div>
-                    <div class="experience-card">
-                        <div class="upper">
-                            <h3>Cr. Web Developer</h3>
-                            <h5>Full Time | InHouse</h5>
-                            <span>2019 - 2020</span>
-                        </div>
-                        <div class="hr"></div>
-                            <h4><label>ib-themes Itd</label></h4>
-                            <p> Web Development Company Usa, Information from Trusted Internet Sources. 
-                                Explore the Best Info Now. 100+ Unique Results. Find All Info You Want. 
-                                Quick Answers. Useful & Relevant. Find in Seconds. Services: Secure Search, 
-                                No.1 Answers.</p>
-                        
-                    </div>
-                    <div class="experience-card">
-                        <div class="upper">
-                            <h3>Jr. Web Developer</h3>
-                            <h5>Full Time | Remote</h5>
-                            <span>2018 - 2019</span>
-                        </div>
-                        <div class="hr"></div>
-                            <h4><label>Creative Gigs</label></h4>
-                            <p> 100% Privacy Protected! Find what you are looking for Here. 99% Match on Your Search Query. 
-                                Only relevant search results, Click here and Find. Discover us now! Easy Acces To Information. 
-                                Simple in use. Multiple sources combined.</p>
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-<!--Service section start here-->
-<section class="services section" id="services">
-    <div class="container flex-center">
-        <h1 class="section-title-01">Services</h1>
-        <h2 class="section-title-02">Services</h2>
-        <div class="content">
-            <div class="services-description">
-                <h3>What I provide</h3>
-                <ul class="service-list">
-                    <li class="service-container">
-                        <div class="service-card">
-                            <i class="fas fa-pencil-ruler"></i>
-                            <h3>UI/UX Consultancy</h3>
-                            <div class="learn-more-btn">
-                               Learn More <i class="fas fa-long-arrow-alt-right"></i>
-                            </div>
-                        </div>
-                        <div class="service-modal flex-center">
-                            <div class="service-modal-body">
-                                <i class="fas fa-times modal-close-btn"></i>
-                                <h3>UI/UX Consultancy</h3>
-                                <h4>What is Ux consulting?</h4>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia repellat eius voluptate quo doloribus rem quidem eum, expedita maiores magnam.</p>
-                                <h4>What I provide</h4>
-                                <ul>
-                                    <li><i class="fas fa-check-circle"></i>Establish the right UX process</li>
-                                    <li><i class="fas fa-check-circle"></i>Create expectional user experience</li>
-                                    <li><i class="fas fa-check-circle"></i>Discover new Business oppurtunities</li>
-                                    <li><i class="fas fa-check-circle"></i>Save Resources</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="service-container">
-                        <div class="service-card">
-                            <i class="fas fa-file-code"></i>
-                            <h3>Web Development</h3>
-                            <div class="learn-more-btn">
-                               Learn More <i class="fas fa-long-arrow-alt-right"></i>
-                            </div>
-                        </div>
-                        <div class="service-modal flex-center">
-                            <div class="service-modal-body">
-                                <i class="fas fa-times modal-close-btn"></i>
-                                <h3>Web Development</h3>
-                                <h4>What is Ux consulting?</h4>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia repellat eius voluptate quo doloribus rem quidem eum, expedita maiores magnam.</p>
-                                <h4>What I provide</h4>
-                                <ul>
-                                    <li><i class="fas fa-check-circle"></i>Establish the right UX process</li>
-                                    <li><i class="fas fa-check-circle"></i>Create expectional user experience</li>
-                                    <li><i class="fas fa-check-circle"></i>Discover new Business oppurtunities</li>
-                                    <li><i class="fas fa-check-circle"></i>Save Resources</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="service-container">
-                        <div class="service-card">
-                            <i class="fas fa-photo-video"></i>
-                            <h3>Branding & Design</h3>
-                            <div class="learn-more-btn">
-                               Learn More <i class="fas fa-long-arrow-alt-right"></i>
-                            </div>
-                        </div>
-                        <div class="service-modal flex-center">
-                            <div class="service-modal-body">
-                                <i class="fas fa-times modal-close-btn"></i>
-                                <h3>Branding & Design</h3>
-                                <h4>What is Ux consulting?</h4>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia repellat eius voluptate quo doloribus rem quidem eum, expedita maiores magnam.</p>
-                                <h4>What I provide</h4>
-                                <ul>
-                                    <li><i class="fas fa-check-circle"></i>Establish the right UX process</li>
-                                    <li><i class="fas fa-check-circle"></i>Create expectional user experience</li>
-                                    <li><i class="fas fa-check-circle"></i>Discover new Business oppurtunities</li>
-                                    <li><i class="fas fa-check-circle"></i>Save Resources</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="service-container">
-                        <div class="service-card">
-                            <i class="fas fa-align-left"></i>
-                            <h3>Content Writing</h3>
-                            <div class="learn-more-btn">
-                               Learn More <i class="fas fa-long-arrow-alt-right"></i>
-                            </div>
-                        </div>
-                        <div class="service-modal flex-center">
-                            <div class="service-modal-body">
-                                <i class="fas fa-times modal-close-btn"></i>
-                                <h3>Content Writing</h3>
-                                <h4>What is Ux consulting?</h4>
-                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia repellat eius voluptate quo doloribus rem quidem eum, expedita maiores magnam.</p>
-                                <h4>What I provide</h4>
-                                <ul>
-                                    <li><i class="fas fa-check-circle"></i>Establish the right UX process</li>
-                                    <li><i class="fas fa-check-circle"></i>Create expectional user experience</li>
-                                    <li><i class="fas fa-check-circle"></i>Discover new Business oppurtunities</li>
-                                    <li><i class="fas fa-check-circle"></i>Save Resources</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </li>
+                <ul class="socials">
+                    <li><a href="https://github.com/MIthun667" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/mithun751/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+                    <li><a href="https://scholar.google.com/citations?user=U1g-UKkAAAAJ&hl=en" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></a></li>
+                    <li><a href="mailto:mhosen751@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+                    <li><a href="https://wa.me/8801312446466" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></li>
                 </ul>
             </div>
-        </div>
-    </div>
-</section>
-<!--Portfolio section start here -->
-<section class="portfolio section" id="portfolio">
-    <div class="container flex-center">
-        <h1 class="section-title-01">Portfolio</h1>
-        <h2 class="section-title-02">Portfolio</h2>
-        <div class="content">
-            <div class="portfolio-list">
-                <div class="img-card-container">
-                    <div class="img-card">
-                        <div class="overlay"></div>
-                        <div class="info">
-                            <h3>Web Design</h3>
-                            <span>Youtube</span>
-                        </div>
-                        <img src="./img/photo-1.jpg" alt="">
-                    </div>
-                    <div class="portfolio-model flex-center">
-                        <div class="portfolio-model-body">
-                            <i class="fas fa-times portfolio-close-btn"></i>
-                            <h3>Web Design</h3>
-                            <img src="./img/photo-1.jpg" alt="">
-                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. 
-                                Consectetur vel blanditiis vero, fugiat optio ducimus minima 
-                                velit itaque asperiores, incidunt deserunt. Asperiores ipsam
-                                 vel incidunt sunt pariatur in blanditiis rerum?</p>
-                        </div>
-                    </div>
+            <div class="hero-img">
+                <div class="photo-frame">
+                    <img src="./assets/mithun.webp" alt="Portrait of Md Mithun Hossain" width="440" height="567">
                 </div>
-                <div class="img-card-container">
-                    <div class="img-card">
-                        <div class="overlay"></div>
-                        <div class="info">
-                            <h3>Web Development</h3>
-                            <span>Youtube</span>
-                        </div>
-                        <img src="./img/photo-15.jpg" alt="">
-                    </div>
-                    <div class="portfolio-model flex-center">
-                        <div class="portfolio-model-body">
-                            <i class="fas fa-times portfolio-close-btn"></i>
-                            <h3>Web Development</h3>
-                            <img src="./img/photo-15.jpg" alt="">
-                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. 
-                                Consectetur vel blanditiis vero, fugiat optio ducimus minima 
-                                velit itaque asperiores, incidunt deserunt. Asperiores ipsam
-                                 vel incidunt sunt pariatur in blanditiis rerum?</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="img-card-container">
-                    <div class="img-card">
-                        <div class="overlay"></div>
-                        <div class="info">
-                            <h3>Content Writing</h3>
-                            <span>Youtube</span>
-                        </div>
-                        <img src="./img/photo-1522.jpg" alt="">
-                    </div>
-                    <div class="portfolio-model flex-center">
-                        <div class="portfolio-model-body">
-                            <i class="fas fa-times portfolio-close-btn"></i>
-                            <h3>Content Writing</h3>
-                            <img src="./img/photo-1522.jpg" alt="">
-                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. 
-                                Consectetur vel blanditiis vero, fugiat optio ducimus minima 
-                                velit itaque asperiores, incidunt deserunt. Asperiores ipsam
-                                 vel incidunt sunt pariatur in blanditiis rerum?</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="img-card-container">
-                    <div class="img-card">
-                        <div class="overlay"></div>
-                        <div class="info">
-                            <h3>Digital Marketing</h3>
-                            <span>Youtube</span>
-                        </div>
-                        <img src="./img/What.jpg" alt="">
-                    </div>
-                    <div class="portfolio-model flex-center">
-                        <div class="portfolio-model-body">
-                            <i class="fas fa-times portfolio-close-btn"></i>
-                            <h3>Digital Marketing</h3>
-                            <img src="./img/What.jpg" alt="">
-                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. 
-                                Consectetur vel blanditiis vero, fugiat optio ducimus minima 
-                                velit itaque asperiores, incidunt deserunt. Asperiores ipsam
-                                 vel incidunt sunt pariatur in blanditiis rerum?</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="img-card-container">
-                    <div class="img-card">
-                        <div class="overlay"></div>
-                        <div class="info">
-                            <h3>UI/UX Design</h3>
-                            <span>Youtube</span>
-                        </div>
-                        <img src="./img/diego-ph-fIq0tET6llw-unsplash.jpg" alt="">
-                    </div>
-                    <div class="portfolio-model flex-center">
-                        <div class="portfolio-model-body">
-                            <i class="fas fa-times portfolio-close-btn"></i>
-                            <h3>UI/UX Design</h3>
-                            <img src="./img/diego-ph-fIq0tET6llw-unsplash.jpg" alt="">
-                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. 
-                                Consectetur vel blanditiis vero, fugiat optio ducimus minima 
-                                velit itaque asperiores, incidunt deserunt. Asperiores ipsam
-                                 vel incidunt sunt pariatur in blanditiis rerum?</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="img-card-container">
-                    <div class="img-card">
-                        <div class="overlay"></div>
-                        <div class="info">
-                            <h3>Branding & Design</h3>
-                            <span>Youtube</span>
-                        </div>
-                        <img src="./img/carl-heyerdahl-KE0nC8-58MQ-unsplash.jpg" alt="">
-                    </div>
-                    <div class="portfolio-model flex-center">
-                        <div class="portfolio-model-body">
-                            <i class="fas fa-times portfolio-close-btn"></i>
-                            <h3>Branding & Design</h3>
-                            <img src="./img/carl-heyerdahl-KE0nC8-58MQ-unsplash.jpg" alt="">
-                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. 
-                                Consectetur vel blanditiis vero, fugiat optio ducimus minima 
-                                velit itaque asperiores, incidunt deserunt. Asperiores ipsam
-                                 vel incidunt sunt pariatur in blanditiis rerum?</p>
-                        </div>
-                    </div>
-                </div>
+                <span class="chip chip-1 mono"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> LangGraph</span>
+                <span class="chip chip-2 mono"><i class="fa-solid fa-database" aria-hidden="true"></i> RAG + pgvector</span>
+                <span class="chip chip-3 mono"><i class="fa-solid fa-bolt" aria-hidden="true"></i> FastAPI</span>
             </div>
+        </section>
+
+        <!-- Tech strip (list duplicated so the scroll loops seamlessly) -->
+        <div class="marquee" aria-label="Technologies I work with">
+            <ul class="marquee-track mono">
+                <li>PyTorch</li><li>Transformers</li><li>LangChain</li><li>LangGraph</li><li>RAG</li><li>pgvector</li><li>FastAPI</li><li>NestJS</li><li>Next.js</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>Ollama</li><li>Computer vision</li>
+                <li aria-hidden="true">PyTorch</li><li aria-hidden="true">Transformers</li><li aria-hidden="true">LangChain</li><li aria-hidden="true">LangGraph</li><li aria-hidden="true">RAG</li><li aria-hidden="true">pgvector</li><li aria-hidden="true">FastAPI</li><li aria-hidden="true">NestJS</li><li aria-hidden="true">Next.js</li><li aria-hidden="true">PostgreSQL</li><li aria-hidden="true">Redis</li><li aria-hidden="true">Docker</li><li aria-hidden="true">Ollama</li><li aria-hidden="true">Computer vision</li>
+            </ul>
         </div>
-    </div>
-    <!--Get in touch-->
-    <div class="get-in-touch sub-section">
-        <div class="container">
-            <div class="content flex-center">
-                <div class="contact-card">
-                    <div class="title">
-                        <h4>Let's Talk</h4>
-                        <h3>About Your</h3>
-                        <h2>Next Project</h2>
-                    </div>
-                    <div class="contact-btn">
-                        <a href="" class="btn">Get In Touch <i class="fas fa-paper-plane"></i></a>
-                    </div>
+
+        <!-- About -->
+        <section class="section container" id="about">
+            <h2 class="section-title"><span class="mono accent">01.</span> About</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>I'm an AI Engineer at <strong>SupGent</strong> in Dhaka, where I build agentic AI and Agentic RAG workflows for customer-support automation with FastAPI, LangChain, LangGraph, PostgreSQL + pgvector and Redis, and ship them with Docker, Nginx and Cloudflare.</p>
+                    <p>Alongside engineering, I work as a Research Assistant at BUBT on NLP, multimodal AI, computer vision and uncertainty-aware learning. That research background is why I care about systems that are measurable, reliable and honest about what they don't know.</p>
                 </div>
-            </div>
-        </div>
-    </div>
-    <div class="port-container">
-        <div class="container1 flex-center">
-            <div class="content1">
-                <h2>I'm Available for Work</h2>
-                
-            </div>
-            <img src="./img/mithun2.png" alt="">
-        </div>
-    </div>
-</section>
-<!--Contact section start here-->
-<section class="contact section" id="contact">
-    <div class="container flex-center">
-        <h1 class="section-title-01">Contact Me</h1>
-        <h2 class="section-title-02">Contact Me</h2>
-        <div class="content">
-            <div class="contact-left">
-                <h2>Let's discuss your project</h2>
-                <ul class="contact-list">
-                    <li>
-                        <h3 class="item-title">
-                            <i class="fas fa-phone"></i>Phone
-                        </h3>
-                        <span>+8801706826466</span>
-                    </li>
-                    <li>
-                        <h3 class="item-title">
-                            <i class="fas fa-envelope"></i>Email Address
-                        </h3>
-                        <span><a href="mailto:mhosen751@gmail.com">mhosen751@gmail.com</a></span>
-                    </li>
-                    <li>
-                        <h3 class="item-title">
-                            <i class="fas fa-map-marker-alt"></i>Official Address
-                        </h3>
-                        <span>Mirpur-2, Dhaka-1216, Bangladesh</span>
-                    </li>
+                <ul class="stats">
+                    <li><span class="stat-num" data-count="10" data-suffix="+">10+</span><span class="stat-label">peer-reviewed papers</span></li>
+                    <li><span class="stat-num" data-count="2" data-suffix="+ yrs">2+ yrs</span><span class="stat-label">building AI systems</span></li>
+                    <li><span class="stat-num" data-count="3" data-suffix="">3</span><span class="stat-label">publications in IEEE TAI, Neural Networks and KBS</span></li>
                 </ul>
             </div>
-            <div class="contact-right">
-                <p>
-                    I'm always open to discussing product<br>
-                    <span>design work or partnership.</span> 
-                </p>
-                <form action="" class="contact-form">
-                    <div class="first-row">
-                        <input type="text" placeholder="name" required>
-                    </div>
-                    <div class="second-row">
-                        <input type="text" placeholder="email" required>
-                        <input type="text" placeholder="subject">
-                    </div>
-                    <div class="third-row">
-                        <textarea name="message" id="" rows="7" placeholder="message"></textarea>
-                    </div>
-                    <button class="btn" type="submit">Submit Message <i class="fas fa-paper-plane"></i></button>
-                </form>
+        </section>
+
+        <!-- Services -->
+        <section class="section container" id="services">
+            <h2 class="section-title"><span class="mono accent">02.</span> What I build</h2>
+            <div class="card-grid">
+                <article class="card">
+                    <i class="fa-solid fa-robot card-icon" aria-hidden="true"></i>
+                    <h3>AI agents and automation</h3>
+                    <p>Multi-step agents with LangGraph, tool calling and human-in-the-loop approvals that automate real business workflows.</p>
+                </article>
+                <article class="card">
+                    <i class="fa-solid fa-magnifying-glass-chart card-icon" aria-hidden="true"></i>
+                    <h3>RAG systems</h3>
+                    <p>Retrieval pipelines with embeddings, pgvector and evaluation, so answers are grounded in your own data.</p>
+                </article>
+                <article class="card">
+                    <i class="fa-solid fa-server card-icon" aria-hidden="true"></i>
+                    <h3>LLM backends and APIs</h3>
+                    <p>FastAPI and NestJS services, integrations (Shopify, Meta, payments) and Docker-based deployment.</p>
+                </article>
+                <article class="card">
+                    <i class="fa-solid fa-eye card-icon" aria-hidden="true"></i>
+                    <h3>NLP, vision and multimodal models</h3>
+                    <p>Custom PyTorch and Transformer models for classification, vision-language tasks and medical imaging.</p>
+                </article>
             </div>
-        </div>
-    </div>
-</section>
-<!--Footer section start here-->
-<footer class="footer">
-    <div class="text">
-        <h6>©2022 by Mithun Hossain.All rights reserved. </h6>
-    </div>
-        
-</footer>
+        </section>
 
+        <!-- Projects -->
+        <section class="section container" id="projects">
+            <h2 class="section-title"><span class="mono accent">03.</span> Featured projects</h2>
+            <div class="card-grid projects">
+                <article class="card project">
+                    <p class="mono tag">agents / enterprise · 2026</p>
+                    <h3>Nexora AI Company OS</h3>
+                    <p>Agentic enterprise operations platform for workforce, assets, work orders, risk detection and human-in-the-loop approvals.</p>
+                    <ul class="stack"><li>NestJS</li><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>Docker</li></ul>
+                    <a href="https://github.com/MIthun667/NexoraTaxi" class="link">Code <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                </article>
+                <article class="card project">
+                    <p class="mono tag">llm / safety · 2026</p>
+                    <h3>TriGuard</h3>
+                    <p>Defends multimodal LLMs against jailbreaks across text and images with disentangled safety representations and counterfactual routing.</p>
+                    <ul class="stack"><li>PyTorch</li><li>MLLMs</li><li>Safety</li></ul>
+                    <a href="https://github.com/MIthun667/TriGuard" class="link">Code <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                </article>
+                <article class="card project">
+                    <p class="mono tag">llm / uncertainty · 2026</p>
+                    <h3>DIMASR</h3>
+                    <p>Uncertainty-aware framework that reads ambiguity and model confidence from an LLM's internal representations.</p>
+                    <ul class="stack"><li>Transformers</li><li>LLM internals</li><li>Uncertainty</li></ul>
+                </article>
+                <article class="card project">
+                    <p class="mono tag">medical ai / vision · 2026</p>
+                    <h3>Adaptive Diagnostic Prototype Reasoning</h3>
+                    <p>Interpretable skin-lesion classification from dermoscopy images using adaptive global-local prototypes.</p>
+                    <ul class="stack"><li>PyTorch</li><li>Computer vision</li><li>Interpretability</li></ul>
+                </article>
+                <article class="card project">
+                    <p class="mono tag">llm / factuality · 2026</p>
+                    <h3>FACT</h3>
+                    <p>Measures how preference alignment changes where factuality lives inside an LLM's hidden states.</p>
+                    <ul class="stack"><li>LLMs</li><li>Alignment</li><li>Probing</li></ul>
+                    <a href="https://github.com/MIthun667/FACT-research" class="link">Code <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                </article>
+                <article class="card project">
+                    <p class="mono tag">multimodal · IEEE TAI 2025</p>
+                    <h3>Co-AttenDWG</h3>
+                    <p>Vision-language model with co-attention and expert fusion for detecting offensive multimodal content.</p>
+                    <ul class="stack"><li>ViT</li><li>BERT</li><li>Multimodal fusion</li></ul>
+                    <a href="https://doi.org/10.1109/TAI.2025.3623093" class="link">Paper <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </article>
+            </div>
+            <p class="more"><a href="https://github.com/MIthun667?tab=repositories" class="link">More on GitHub <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+        </section>
 
+        <!-- Experience + skills -->
+        <section class="section container" id="experience">
+            <h2 class="section-title"><span class="mono accent">04.</span> Experience</h2>
+            <div class="exp-grid">
+                <ol class="timeline">
+                    <li>
+                        <p class="mono when">Jun 2026 – Present</p>
+                        <h3>AI Engineer · SupGent</h3>
+                        <p>Agentic AI and Agentic RAG for customer-support automation; backend APIs and integrations (Shopify, Pathao, Firebase, SSLCommerz, Meta); Docker, Nginx and Cloudflare deployment.</p>
+                    </li>
+                    <li>
+                        <p class="mono when">Jan 2025 – Present</p>
+                        <h3>Research Assistant · BUBT Research Graduate School</h3>
+                        <p>NLP, multimodal AI, computer vision and biomedical AI with PyTorch, Transformers, VLMs and GNNs; reproducible training and evaluation pipelines.</p>
+                    </li>
+                    <li>
+                        <p class="mono when">Jun 2024 – Aug 2025</p>
+                        <h3>Research Assistant · Advanced Machine Intelligence Research Lab</h3>
+                        <p>NLP and multimodal models for sentiment analysis, offensive-content detection and multimodal classification.</p>
+                    </li>
+                    <li>
+                        <p class="mono when">Education</p>
+                        <h3>M.Sc. in CSE (2026 – 2027) · B.Sc. in CSE (2019 – 2023)</h3>
+                        <p>Bangladesh University of Business and Technology (BUBT), Dhaka.</p>
+                    </li>
+                </ol>
+                <div class="skills">
+                    <h3>Skills</h3>
+                    <div class="skill-group"><p class="mono">ai / llm</p><ul class="stack"><li>PyTorch</li><li>Transformers</li><li>LangChain</li><li>LangGraph</li><li>RAG</li><li>Embeddings</li><li>Vector search</li><li>Ollama</li><li>TensorFlow</li><li>Computer vision</li></ul></div>
+                    <div class="skill-group"><p class="mono">backend / data</p><ul class="stack"><li>FastAPI</li><li>NestJS</li><li>REST APIs</li><li>PostgreSQL</li><li>pgvector</li><li>Redis</li><li>MongoDB</li><li>SQLAlchemy</li><li>Prisma</li></ul></div>
+                    <div class="skill-group"><p class="mono">frontend / infra</p><ul class="stack"><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>Docker</li><li>Nginx</li><li>Cloudflare</li><li>Linux</li><li>Git</li></ul></div>
+                    <div class="skill-group"><p class="mono">languages</p><ul class="stack"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C++</li><li>Java</li></ul></div>
+                </div>
+            </div>
+        </section>
 
+        <!-- Publications -->
+        <section class="section container" id="publications">
+            <h2 class="section-title"><span class="mono accent">05.</span> Selected publications</h2>
+            <ol class="pubs">
+                <li><a href="https://doi.org/10.1109/TAI.2025.3623093">Co-AttenDWG: Co-Attentive Dimension-Wise Gating and Expert Fusion for Multi-Modal Offensive Content Detection</a><span class="mono venue">IEEE Transactions on Artificial Intelligence, 2025</span></li>
+                <li><a href="https://doi.org/10.1016/j.neunet.2025.108089">A Vision-Language Model for Multitask Classification of Memes</a><span class="mono venue">Neural Networks, 2025</span></li>
+                <li><a href="https://doi.org/10.1016/j.knosys.2025.114411">Enhancing Sentiment Analysis with Local and Global Memory in Heterogeneous Graph Neural Networks</a><span class="mono venue">Knowledge-Based Systems, 2025</span></li>
+            </ol>
+            <p class="more"><a href="https://scholar.google.com/citations?user=U1g-UKkAAAAJ&hl=en" class="link">All publications on Google Scholar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+        </section>
 
+        <!-- Contact -->
+        <section class="section container contact" id="contact">
+            <h2 class="section-title"><span class="mono accent">06.</span> Contact</h2>
+            <p class="contact-lead">Building something with LLMs, agents or RAG? I'm open to AI engineering roles, freelance work and collaborations.</p>
+            <div class="hero-cta contact-cta">
+                <a href="mailto:mhosen751@gmail.com" class="btn btn-primary">mhosen751@gmail.com <i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                <a href="https://wa.me/8801312446466" class="btn btn-wa">Chat on WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+            </div>
+            <ul class="contact-list">
+                <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Dhaka, Bangladesh</li>
+                <li><a href="https://wa.me/8801312446466"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> +880 1312 446466</a></li>
+                <li><a href="https://www.linkedin.com/in/mithun751/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> linkedin.com/in/mithun751</a></li>
+                <li><a href="https://github.com/MIthun667"><i class="fa-brands fa-github" aria-hidden="true"></i> github.com/MIthun667</a></li>
+            </ul>
+        </section>
+    </main>
 
-
-
+    <footer class="footer container">
+        <p class="mono">© <span id="year">2026</span> Md Mithun Hossain</p>
+        <a href="#home" class="link">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+    </footer>
 
     <script src="./index.js"></script>
 </body>

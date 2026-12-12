@@ -377,3 +377,4 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent) 
 ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
 .project .links { margin-top: auto; display: flex; gap: 18px; flex-wrap: wrap; }
 .projects { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+@media (min-width: 861px) { .projects .project:first-child { grid-column: 1 / -1; } }

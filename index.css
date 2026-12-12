@@ -420,50 +420,81 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent) 
 
 
 /* ---------- Phone layout ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body.menu-open { overflow: hidden; }
+
+/* Touch screens: no sticky hover states after a tap */
+@media (hover: none) {
+    .card:hover, .focus li:hover, .btn:hover { transform: none; }
+    .card:hover { box-shadow: none; border-color: var(--border); }
+    .card:hover::after, .project:hover::before { opacity: 0; animation: none; }
+    .project:hover .project-img { transform: none; }
+    .project:hover .project-arrow { background: transparent; color: var(--text); border-color: var(--border); transform: rotate(-45deg); }
+}
+
 @media (max-width: 860px) {
-    .section { padding-block: 48px; }
-    .section-title { font-size: 1.75rem; margin-bottom: 22px; }
+    /* Performance: fixed backgrounds, blur and looping paint animations are costly or buggy on phones */
+    body { background-attachment: scroll; }
+    .header, .badge, .card, .stats li, .pubs li, .project-tag, .chip { backdrop-filter: none; }
+    .header { background: var(--bg); }
+    .gradient-text, .stat-num { animation: none; }
+    .hero::before, .cursor-glow { display: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
 
-    /* Hero: smaller photo, compact two-button row (Contact is in the menu) */
-    .hero { padding-block: 24px 36px; gap: 18px; }
-    .photo-frame { max-width: 168px; border-radius: 24px; }
-    .hero-img .photo-frame img { border-radius: 22px; }
-    .hero h1 { font-size: clamp(2rem, 9vw, 2.4rem); margin-top: 14px; }
+    .section { padding-block: 44px; }
+    .section-title { font-size: 1.6rem; margin-bottom: 20px; }
+    .section-title .mono { margin-bottom: 8px; }
+
+    /* Hero: round avatar, left-aligned text, full-width buttons */
+    .hero { min-height: auto; padding-block: 28px 32px; gap: 0; }
+    .hero-img { order: -1; margin-bottom: 18px; }
+    .photo-frame { max-width: 96px; margin: 0; padding: 3px; border-radius: 50%; box-shadow: 0 10px 30px -12px var(--accent); transform: none; }
+    .hero-img .photo-frame img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+    .hero h1 { font-size: clamp(2rem, 9.5vw, 2.5rem); margin: 14px 0 8px; }
+    .hero-role { font-size: .85rem; margin-bottom: 14px; min-height: 1.4em; }
     .hero-pitch { font-size: 1rem; margin-bottom: 22px; }
-    .hero .hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
-    .hero .hero-cta .btn { justify-content: center; padding: 12px 8px; font-size: .9rem; }
+    .hero .hero-cta { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 22px; }
+    .hero .hero-cta .btn { justify-content: center; padding: 13px 16px; }
     .hero .hero-cta .btn-ghost { display: none; }
+    .socials { gap: 22px; }
+    .marquee { padding-block: 12px; }
 
-    /* About: stats in one row, focus areas as a 2x2 grid */
+    /* About: stats as one card split in three, focus areas as a clean list */
     .about-grid { gap: 24px; }
-    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .stats li { padding: 12px; text-align: center; border-radius: 14px; }
-    .stat-num { font-size: 1.25rem; }
-    .stat-label { font-size: .72rem; line-height: 1.3; display: block; }
-    .focus { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .focus li { flex-direction: column; gap: 8px; padding: 12px; font-size: .8rem; }
-    .focus strong { font-size: .9rem; }
-
-    /* What I build: swipeable row of cards */
-    #services .card-grid {
-        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px;
-        margin-inline: -16px; padding: 4px 16px 12px; scrollbar-width: none;
+    .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
+        border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden;
     }
-    #services .card-grid::-webkit-scrollbar { display: none; }
-    #services .card { flex: 0 0 80%; scroll-snap-align: center; padding: 20px; }
+    .stats li { padding: 14px 6px; text-align: center; border: 0; border-radius: 0; background: none; }
+    .stats li + li { border-left: 1px solid var(--border); }
+    .stat-num { font-size: 1.3rem; }
+    .stat-label { font-size: .75rem; line-height: 1.3; display: block; }
+    .focus { grid-template-columns: 1fr; gap: 8px; }
+    .focus li { padding: 12px 14px; }
+    .now { align-items: flex-start; line-height: 1.5; }
+    .now .pulse { margin-top: 5px; flex: none; }
 
-    /* Projects: tighter cards */
+    /* What I build: compact list rows (icon left) */
+    #services .card-grid { gap: 10px; }
+    #services .card { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 4px; padding: 16px; }
+    #services .card-icon { grid-row: span 2; }
+    #services .card h3 { font-size: 1rem; }
+    #services .card p { font-size: .88rem; }
+
+    /* Projects */
     .project { padding: 8px; border-radius: 20px; }
     .project-body { padding: 14px 8px 6px; gap: 10px; }
     .project-head h3 { font-size: 1.1rem; }
     .project-arrow { width: 36px; height: 36px; }
+    .project-body > p { font-size: .92rem; }
+    .project-tag { left: 8px; bottom: 8px; padding: 3px 9px; font-size: .64rem; }
 
     /* Experience */
     .timeline { padding-left: 20px; gap: 22px; }
     .timeline li::before { left: -27px; }
 
-    /* Contact: full-width buttons, details stacked */
-    .contact { padding: 40px 18px; border-radius: 22px; margin-block: 24px; }
+    /* Contact */
+    .contact { padding: 36px 18px; border-radius: 22px; margin-block: 24px; }
     .contact-cta { display: flex; flex-direction: column; }
     .contact-cta .btn { justify-content: center; width: 100%; }
     .contact-list { flex-direction: column; align-items: center; gap: 10px; }
@@ -471,15 +502,14 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent) 
     /* Menu: full-screen panel with large links */
     .nav-items {
         display: flex; position: absolute; top: 64px; left: 0; right: 0; height: calc(100dvh - 64px);
-        padding: 24px 20px; gap: 4px; background: var(--bg); border: 0;
-        opacity: 0; visibility: hidden; transform: translateY(-8px);
-        transition: opacity .25s, transform .25s, visibility .25s;
-        counter-reset: nav;
+        padding: 20px; gap: 0; background: var(--bg); border: 0;
+        opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s;
+        counter-reset: nav; overflow-y: auto;
     }
-    .nav-items.open { opacity: 1; visibility: visible; transform: none; }
+    .nav-items.open { opacity: 1; visibility: visible; }
     .nav-items a {
         display: flex; align-items: baseline; gap: 14px; padding: 14px 0;
-        font-size: 1.6rem; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border);
+        font-size: 1.45rem; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border);
     }
     .nav-items a::before {
         counter-increment: nav; content: "0" counter(nav);
@@ -487,4 +517,11 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent) 
     }
     .nav-items a.active { color: var(--accent); }
 }
-body.menu-open { overflow: hidden; }
+
+/* Small phones (320-380 px) */
+@media (max-width: 380px) {
+    .container { width: calc(100% - 28px); }
+    .hero h1 { font-size: 1.9rem; }
+    .stat-label { font-size: .68rem; }
+    .stack li { font-size: .7rem; padding: 3px 8px; }
+}

@@ -345,3 +345,5 @@ body {
     .photo-frame { transform: none; }
 }
 .contact .section-title .mono { margin-inline: auto; }
+.org { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 3px; }
+.org:hover { text-decoration-color: var(--accent); }

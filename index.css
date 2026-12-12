@@ -377,3 +377,13 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent) 
 ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
 .project .links { margin-top: auto; display: flex; gap: 18px; flex-wrap: wrap; }
 .projects { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+
+/* Project images */
+.project { padding: 0 0 22px; overflow: hidden; }
+.project > :not(.project-img) { margin-inline: 22px; }
+.project-img {
+    width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+    border-bottom: 1px solid var(--border); margin-bottom: 6px;
+    transition: transform .5s ease;
+}
+.project:hover .project-img { transform: scale(1.03); }
